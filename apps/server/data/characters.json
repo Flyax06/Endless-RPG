@@ -1,0 +1,138 @@
+{
+  "user_1756981679011_lgkmci77v": {
+    "userId": "user_1756981679011_lgkmci77v",
+    "level": 1,
+    "xp": 1,
+    "xpNext": 10,
+    "baseHP": 50,
+    "baseAtt": 0,
+    "baseDef": 0,
+    "baseVit": 0,
+    "skillPoints": 1,
+    "currentHP": 50,
+    "currentWave": 2,
+    "equipment": {
+      "helm": null,
+      "chest": null,
+      "legs": null,
+      "boots": null,
+      "weapon": {
+        "name": "Bâton en bois",
+        "dps": 5,
+        "rarity": {
+          "key": "common",
+          "label": "Commun",
+          "class": "r-common",
+          "weight": 58
+        }
+      }
+    },
+    "totalKills": 34871013,
+    "highestWave": 20,
+    "gamesPlayed": 8,
+    "createdAt": "2025-09-04T10:27:59.011Z",
+    "updatedAt": "2025-09-05T05:23:11.296Z"
+  },
+  "user_1756981892400_z7m3kcfqh": {
+    "userId": "user_1756981892400_z7m3kcfqh",
+    "level": 1,
+    "xp": 4,
+    "xpNext": 10,
+    "baseHP": 50,
+    "baseAtt": 0,
+    "baseDef": 0,
+    "baseVit": 0,
+    "skillPoints": 4,
+    "currentHP": 50,
+    "currentWave": 1,
+    "equipment": {
+      "helm": null,
+      "chest": null,
+      "legs": null,
+      "boots": null,
+      "weapon": {
+        "name": "Bâton en bois",
+        "dps": 5,
+        "rarity": {
+          "key": "common",
+          "label": "Commun",
+          "class": "r-common",
+          "weight": 58
+        }
+      }
+    },
+    "totalKills": 492,
+    "highestWave": 5,
+    "gamesPlayed": 3,
+    "createdAt": "2025-09-04T10:31:32.400Z",
+    "updatedAt": "2025-09-04T10:37:45.936Z"
+  },
+  "user_1756983898693_v3dcaip8o": {
+    "userId": "user_1756983898693_v3dcaip8o",
+    "level": 1,
+    "xp": 5,
+    "xpNext": 10,
+    "baseHP": 50,
+    "baseAtt": 0,
+    "baseDef": 0,
+    "baseVit": 0,
+    "skillPoints": 5,
+    "currentHP": 50,
+    "currentWave": 2,
+    "equipment": {
+      "helm": null,
+      "chest": null,
+      "legs": null,
+      "boots": null,
+      "weapon": {
+        "name": "Bâton en bois",
+        "dps": 5,
+        "rarity": {
+          "key": "common",
+          "label": "Commun",
+          "class": "r-common",
+          "weight": 58
+        }
+      }
+    },
+    "totalKills": 57715,
+    "highestWave": 8,
+    "gamesPlayed": 7,
+    "createdAt": "2025-09-04T11:04:58.694Z",
+    "updatedAt": "2025-09-04T11:14:20.181Z"
+  },
+  "user_1756984663851_cz72ceyez": {
+    "userId": "user_1756984663851_cz72ceyez",
+    "level": 1,
+    "xp": 2,
+    "xpNext": 10,
+    "baseHP": 50,
+    "baseAtt": 0,
+    "baseDef": 0,
+    "baseVit": 0,
+    "skillPoints": 2,
+    "currentHP": 50,
+    "currentWave": 3,
+    "equipment": {
+      "helm": null,
+      "chest": null,
+      "legs": null,
+      "boots": null,
+      "weapon": {
+        "name": "Bâton en bois",
+        "dps": 5,
+        "rarity": {
+          "key": "common",
+          "label": "Commun",
+          "class": "r-common",
+          "weight": 58
+        }
+      }
+    },
+    "totalKills": 1234,
+    "highestWave": 7,
+    "gamesPlayed": 7,
+    "createdAt": "2025-09-04T11:17:43.852Z",
+    "updatedAt": "2025-09-04T13:00:37.670Z"
+  }
+}

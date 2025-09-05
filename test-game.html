@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Endless RPG avec Authentification</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: system-ui;
+            background: #0b0e12;
+            color: #e8f0ff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            min-height: 100vh;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .status {
+            background: #0f141b;
+            border: 1px solid #1b2230;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 10px;
+            max-width: 700px;
+            width: 100%;
+        }
+        .success { border-color: #22c55e; }
+        .error { border-color: #ef4444; }
+        .info { border-color: #3b82f6; }
+        .warning { border-color: #fbbf24; }
+        pre { 
+            background: #111827;
+            padding: 10px;
+            border-radius: 6px;
+            overflow-x: auto;
+            font-size: 12px;
+        }
+        .button {
+            background: #065f46;
+            border: 1px solid #0f766e;
+            color: #e5e7eb;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            margin: 5px;
+        }
+        .button:hover {
+            background: #064e3b;
+        }
+        .button.secondary {
+            background: #1f2937;
+            border-color: #374151;
+        }
+        .button.secondary:hover {
+            background: #111827;
+        }
+        .test-section {
+            margin-top: 10px;
+            padding: 10px;
+            background: #111827;
+            border-radius: 6px;
+        }
+        .auth-test {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .auth-test input {
+            padding: 8px;
+            background: #0b0f16;
+            border: 1px solid #1f2937;
+            border-radius: 6px;
+            color: #e5e7eb;
+            flex: 1;
+            min-width: 150px;
+        }
+        .status-indicator {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+        .online { background: #22c55e; }
+        .offline { background: #ef4444; }
+        .loading { background: #fbbf24; animation: pulse 1s infinite; }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+    </style>
+</head>
+<body>
+    <h1>🎮 Endless RPG - Test Complet avec Authentification</h1>
+    
+    <div class="status warning">
+        <h3>⚠️ PORTS DÉFINITIFS - NE PLUS CHANGER</h3>
+        <p><strong>🎮 JEU:</strong> http://localhost:3002 | <strong>🔐 API:</strong> http://localhost:3004</p>
+        <p>Ces ports sont maintenant fixes pour éviter toute confusion !</p>
+    </div>
+
+    <div class="status info">
+        <h3>🔧 État des Services</h3>
+        <p><span class="status-indicator loading" id="auth-indicator"></span><strong>Serveur d'Authentification:</strong> <span id="auth-status">Test en cours...</span></p>
+        <p><span class="status-indicator loading" id="client-indicator"></span><strong>Client React:</strong> <span id="client-status">Test en cours...</span></p>
+    </div>
+
+    <div class="status" id="auth-test">
+        <h3>🔐 Test d'Authentification</h3>
+        <div class="test-section">
+            <h4>Inscription</h4>
+            <div class="auth-test">
+                <input type="email" id="register-email" placeholder="Email" value="test@example.com">
+                <input type="password" id="register-password" placeholder="Mot de passe" value="123456">
+                <input type="text" id="register-name" placeholder="Nom (optionnel)" value="Testeur">
+                <button class="button" onclick="testRegister()">S'inscrire</button>
+            </div>
+            <pre id="register-result">En attente...</pre>
+        </div>
+        
+        <div class="test-section">
+            <h4>Connexion</h4>
+            <div class="auth-test">
+                <input type="email" id="login-email" placeholder="Email" value="test@example.com">
+                <input type="password" id="login-password" placeholder="Mot de passe" value="123456">
+                <button class="button" onclick="testLogin()">Se connecter</button>
+            </div>
+            <pre id="login-result">En attente...</pre>
+        </div>
+    </div>
+
+    <div class="status" id="game-api-test">
+        <h3>🎮 Test API de Jeu</h3>
+        <div class="test-section">
+            <button class="button" onclick="testCharacter()">Charger Personnage</button>
+            <button class="button" onclick="testLeaderboard()">Leaderboard</button>
+            <button class="button" onclick="testSaveProgress()">Test Sauvegarde</button>
+        </div>
+        <pre id="game-result">Connectez-vous d'abord pour tester les API de jeu...</pre>
+    </div>
+
+    <div class="status success" id="access-section">
+        <h3>🚀 Accès au Jeu</h3>
+        <p>Une fois que tous les services sont en ligne :</p>
+        <a href="http://localhost:3002" class="button" target="_blank">🎮 Ouvrir le Jeu React</a>
+        <a href="http://localhost:3004/api/health" class="button secondary" target="_blank">🔧 Health Check API</a>
+        <a href="http://localhost:3004/api/game/leaderboard" class="button secondary" target="_blank">🏆 Leaderboard JSON</a>
+    </div>
+
+    <div class="status info">
+        <h3>📋 Configuration Définitive des Ports</h3>
+        <p><strong>🎮 Client React (Jeu):</strong> http://localhost:3002 (Vite)</p>
+        <p><strong>🔐 Serveur Auth (API):</strong> http://localhost:3004 (Express)</p>
+        <p><strong>❌ Port 3003:</strong> Occupé par un autre service (ne pas utiliser)</p>
+        <p><strong>💾 Base de données:</strong> JSON local (apps/server/data/)</p>
+        <p><strong>4. Contrôles du jeu:</strong></p>
+        <ul>
+            <li><kbd>Espace</kbd> : Pause/Play</li>
+            <li><kbd>F</kbd> : Vitesse x2</li>
+            <li><kbd>R</kbd> : Reset</li>
+            <li>🏆 : Bouton Classement dans l'en-tête</li>
+        </ul>
+    </div>
+
+    <script>
+        let authToken = null;
+
+        async function testServices() {
+            // Test Serveur d'Authentification
+            try {
+                const response = await fetch('http://localhost:3004/api/health');
+                if (response.ok) {
+                    document.getElementById('auth-status').innerHTML = '<span style="color: #22c55e;">✅ Fonctionnel</span>';
+                    document.getElementById('auth-indicator').className = 'status-indicator online';
+                } else {
+                    document.getElementById('auth-status').innerHTML = '<span style="color: #ef4444;">❌ Erreur</span>';
+                    document.getElementById('auth-indicator').className = 'status-indicator offline';
+                }
+            } catch (error) {
+                document.getElementById('auth-status').innerHTML = '<span style="color: #ef4444;">❌ Inaccessible (Port 3004)</span>';
+                document.getElementById('auth-indicator').className = 'status-indicator offline';
+            }
+
+            // Test Client React
+            try {
+                const response = await fetch('http://localhost:3002');
+                if (response.ok) {
+                    document.getElementById('client-status').innerHTML = '<span style="color: #22c55e;">✅ Disponible</span>';
+                    document.getElementById('client-indicator').className = 'status-indicator online';
+                } else {
+                    document.getElementById('client-status').innerHTML = '<span style="color: #fbbf24;">⏳ En démarrage...</span>';
+                    document.getElementById('client-indicator').className = 'status-indicator loading';
+                }
+            } catch (error) {
+                document.getElementById('client-status').innerHTML = '<span style="color: #fbbf24;">⏳ En démarrage... (Port 3002)</span>';
+                document.getElementById('client-indicator').className = 'status-indicator loading';
+            }
+        }
+
+        async function testRegister() {
+            const email = document.getElementById('register-email').value;
+            const password = document.getElementById('register-password').value;
+            const name = document.getElementById('register-name').value;
+
+            try {
+                const response = await fetch('http://localhost:3004/api/auth/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password, name })
+                });
+
+                const data = await response.json();
+                
+                if (response.ok) {
+                    authToken = data.token;
+                    document.getElementById('register-result').textContent = '✅ Inscription réussie!\n' + JSON.stringify(data, null, 2);
+                    document.getElementById('auth-test').className = 'status success';
+                    
+                    // Pré-remplir les champs de connexion
+                    document.getElementById('login-email').value = email;
+                    document.getElementById('login-password').value = password;
+                } else {
+                    document.getElementById('register-result').textContent = '❌ Erreur: ' + data.error;
+                    document.getElementById('auth-test').className = 'status error';
+                }
+            } catch (error) {
+                document.getElementById('register-result').textContent = '❌ Erreur réseau: ' + error.message;
+                document.getElementById('auth-test').className = 'status error';
+            }
+        }
+
+        async function testLogin() {
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+
+            try {
+                const response = await fetch('http://localhost:3004/api/auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+
+                const data = await response.json();
+                
+                if (response.ok) {
+                    authToken = data.token;
+                    document.getElementById('login-result').textContent = '✅ Connexion réussie!\n' + JSON.stringify(data, null, 2);
+                    document.getElementById('auth-test').className = 'status success';
+                    document.getElementById('game-result').textContent = 'Token obtenu! Vous pouvez maintenant tester les API de jeu.';
+                } else {
+                    document.getElementById('login-result').textContent = '❌ Erreur: ' + data.error;
+                    document.getElementById('auth-test').className = 'status error';
+                }
+            } catch (error) {
+                document.getElementById('login-result').textContent = '❌ Erreur réseau: ' + error.message;
+                document.getElementById('auth-test').className = 'status error';
+            }
+        }
+
+        async function testCharacter() {
+            if (!authToken) {
+                document.getElementById('game-result').textContent = '❌ Veuillez vous connecter d\'abord!';
+                return;
+            }
+
+            try {
+                const response = await fetch('http://localhost:3004/api/game/character', {
+                    headers: { 'Authorization': `Bearer ${authToken}` }
+                });
+
+                const data = await response.json();
+                document.getElementById('game-result').textContent = '✅ Personnage chargé:\n' + JSON.stringify(data, null, 2);
+                document.getElementById('game-api-test').className = 'status success';
+            } catch (error) {
+                document.getElementById('game-result').textContent = '❌ Erreur: ' + error.message;
+                document.getElementById('game-api-test').className = 'status error';
+            }
+        }
+
+        async function testLeaderboard() {
+            try {
+                const response = await fetch('http://localhost:3004/api/game/leaderboard');
+                const data = await response.json();
+                document.getElementById('game-result').textContent = '✅ Leaderboard:\n' + JSON.stringify(data, null, 2);
+                document.getElementById('game-api-test').className = 'status success';
+            } catch (error) {
+                document.getElementById('game-result').textContent = '❌ Erreur leaderboard: ' + error.message;
+                document.getElementById('game-api-test').className = 'status error';
+            }
+        }
+
+        async function testSaveProgress() {
+            if (!authToken) {
+                document.getElementById('game-result').textContent = '❌ Veuillez vous connecter d\'abord!';
+                return;
+            }
+
+            const testData = {
+                maxWave: 5,
+                kills: 25,
+                character: {
+                    level: 3,
+                    xp: 15,
+                    xpNext: 25,
+                    baseHP: 70,
+                    baseAtt: 2,
+                    baseDef: 1,
+                    baseVit: 0,
+                    skillPoints: 3,
+                    currentHP: 70,
+                    currentWave: 5,
+                    equipment: { weapon: { name: 'Épée de Test', dps: 12 } }
+                }
+            };
+
+            try {
+                const response = await fetch('http://localhost:3004/api/game/progress', {
+                    method: 'POST',
+                    headers: { 
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${authToken}` 
+                    },
+                    body: JSON.stringify(testData)
+                });
+
+                const data = await response.json();
+                document.getElementById('game-result').textContent = '✅ Progression sauvegardée:\n' + JSON.stringify(data, null, 2);
+                document.getElementById('game-api-test').className = 'status success';
+            } catch (error) {
+                document.getElementById('game-result').textContent = '❌ Erreur sauvegarde: ' + error.message;
+                document.getElementById('game-api-test').className = 'status error';
+            }
+        }
+
+        // Test initial
+        testServices();
+
+        // Re-test des services toutes les 10 secondes
+        setInterval(testServices, 10000);
+
+        // Générer un email aléatoire pour les tests
+        document.getElementById('register-email').value = `test${Math.floor(Math.random() * 1000)}@example.com`;
+    </script>
+</body>
+</html>

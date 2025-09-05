@@ -1,0 +1,30 @@
+{
+  "admin@admin.fr": {
+    "id": "user_1756981679011_lgkmci77v",
+    "email": "admin@admin.fr",
+    "password": "$2a$10$hDq1oZydehcj4ij7fr0t6uSU7RgY5eIw8ZbaZQPpLm.8uEtaq3gey",
+    "name": "admin",
+    "createdAt": "2025-09-04T10:27:59.011Z"
+  },
+  "ad@ad.fr": {
+    "id": "user_1756981892400_z7m3kcfqh",
+    "email": "ad@ad.fr",
+    "password": "$2a$10$5wPwdtf6w12bU0b35QKUIu5SP6QLl5mysTqyGVUgbDZFkqcQOvOru",
+    "name": "sqd",
+    "createdAt": "2025-09-04T10:31:32.400Z"
+  },
+  "lolo@lolo.fr": {
+    "id": "user_1756983898693_v3dcaip8o",
+    "email": "lolo@lolo.fr",
+    "password": "$2a$10$KHvyPliO8htYUiz1G6Kim.u0DjEhQ7zTiM9xGQC6pEbGmwbhUeT4S",
+    "name": "lolo",
+    "createdAt": "2025-09-04T11:04:58.693Z"
+  },
+  "wvdfwv@qsdds.fr": {
+    "id": "user_1756984663851_cz72ceyez",
+    "email": "wvdfwv@qsdds.fr",
+    "password": "$2a$10$zqVQmx6MepmhHgF/olJbYOplHQJeqoGfiJwMVEjkBZ96jMOgJrQdS",
+    "name": "dgfd",
+    "createdAt": "2025-09-04T11:17:43.851Z"
+  }
+}
