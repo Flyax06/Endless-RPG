@@ -26,5 +26,12 @@
     "password": "$2a$10$zqVQmx6MepmhHgF/olJbYOplHQJeqoGfiJwMVEjkBZ96jMOgJrQdS",
     "name": "dgfd",
     "createdAt": "2025-09-04T11:17:43.851Z"
+  },
+  "test@test.com": {
+    "id": "user_1761209668829_ui6qh1v2q",
+    "email": "test@test.com",
+    "password": "$2a$10$VYp85HByXeG85Cijbb30/.9ziii7fP.u5SzDGdmGO0fbImMwfL/a2",
+    "name": "TestUser",
+    "createdAt": "2025-10-23T08:54:28.829Z"
   }
 }

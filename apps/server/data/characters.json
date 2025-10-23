@@ -134,5 +134,23 @@
     "gamesPlayed": 7,
     "createdAt": "2025-09-04T11:17:43.852Z",
     "updatedAt": "2025-09-04T13:00:37.670Z"
+  },
+  "user_1761209668829_ui6qh1v2q": {
+    "userId": "user_1761209668829_ui6qh1v2q",
+    "level": 1,
+    "xp": 0,
+    "xpNext": 10,
+    "baseHP": 50,
+    "baseAtt": 0,
+    "baseDef": 0,
+    "baseVit": 0,
+    "skillPoints": 0,
+    "currentHP": 50,
+    "currentWave": 1,
+    "equipment": null,
+    "totalKills": 0,
+    "highestWave": 1,
+    "gamesPlayed": 0,
+    "createdAt": "2025-10-23T08:54:28.830Z"
   }
 }
